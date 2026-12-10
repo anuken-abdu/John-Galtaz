@@ -488,6 +488,12 @@ main{padding:22px 0 56px}
   html{scroll-behavior:auto}
 }
 
+
+/* ===== Фото товаров: единый белый фон ===== */
+.pimg,.m-img{background:#fff}
+.pimg img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+.m-img img{width:100%;height:100%;object-fit:contain}
+[data-theme="dark"] .pimg{border-bottom:1px solid var(--border)}
 /* ===== ПОДВАЛ (новый) ===== */
 .footer{background:#0B1416;padding:0;color:#8b9296;position:relative;overflow:hidden}
 .footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c2),rgba(248,92,88,0) 70%)}
