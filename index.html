@@ -4,6 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
 <meta name="theme-color" content="#0B1416"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <title>JOHNGALTAZ — Игровые ноутбуки и оборудование в Казахстане</title>
 <meta name="description" content="Игровые ноутбуки ThundeRobot, MECHREVO, мониторы, периферия и техника. Гарантия, рассрочка Kaspi, поставка ~8 дней."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -484,6 +487,83 @@ main{padding:22px 0 56px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== ПОДВАЛ (новый) ===== */
+.footer{background:#0B1416;padding:0;color:#8b9296;position:relative;overflow:hidden}
+.footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c2),rgba(248,92,88,0) 70%)}
+.ft-top{display:grid;grid-template-columns:1.3fr 1fr auto;gap:32px;align-items:center;padding:44px 0 36px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ft-brand .logo-text{font-size:24px}
+.ft-brand p{margin-top:12px;font-size:13px;line-height:1.7;color:#8b9296;max-width:420px}
+.ft-call{display:grid;gap:4px}
+.ft-lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5c6366;font-weight:500}
+.ft-tel{font-family:var(--fh);font-weight:700;font-size:26px;color:#fff;letter-spacing:-.3px;transition:color var(--tr)}
+.ft-tel:hover{color:var(--c2)}
+.ft-hours{font-size:12px;color:#8b9296}
+.ft-msg{display:flex;gap:10px;flex-wrap:wrap}
+.ft-btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border-radius:var(--r8);font-size:13px;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);transition:background var(--tr),border-color var(--tr),transform var(--tr)}
+.ft-btn:hover{transform:translateY(-1px)}
+.ft-btn.wa svg{color:#25D366}.ft-btn.wa:hover{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.45)}
+.ft-btn.tg svg{color:#229ED9}.ft-btn.tg:hover{background:rgba(34,158,217,.12);border-color:rgba(34,158,217,.45)}
+.ft-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px;padding:36px 0}
+.footer .fcol h4{color:#fff;font-family:var(--fh);font-size:13px;font-weight:600;margin-bottom:16px;letter-spacing:.01em}
+.footer .fcol ul{display:grid;gap:2px}
+.footer .fcol li{margin:0}
+.footer .fcol li a,.footer .fcol li button,.footer .fcol li span{display:inline-block;padding:5px 0;color:#9aa1a5;font-size:13px;line-height:1.4;background:none;border:0;font-family:var(--fb);text-align:left;cursor:pointer;transition:color var(--tr)}
+.footer .fcol li span{cursor:default}
+.footer .fcol li a:hover,.footer .fcol li button:hover{color:#fff}
+.footer .ft-cats ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.ft-mk{display:grid;gap:10px}
+.ft-mk a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-radius:var(--r8);border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);color:#fff;font-size:13px;font-weight:500;transition:border-color var(--tr),background var(--tr)}
+.ft-mk a small{display:block;color:#5c6366;font-size:11px;font-weight:400;margin-top:2px}
+.ft-mk a svg{flex:none;color:var(--c2);transition:transform var(--tr)}
+.ft-mk a:hover{border-color:rgba(248,92,88,.5);background:rgba(248,92,88,.06)}
+.ft-mk a:hover svg{transform:translateX(3px)}
+.footer .fbot{border-top:1px solid rgba(255,255,255,.07);padding:18px 0 calc(18px + var(--safe-b));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px}
+.fbot-l{display:flex;flex-wrap:wrap;gap:6px 24px;color:#5c6366;font-size:12px}
+.footer .fbot-r{display:flex;flex-wrap:wrap;gap:6px 20px}
+.footer .fbot-r button,.footer .fbot-r a{color:#5c6366;font-size:12px;background:none;border:0;font-family:var(--fb);cursor:pointer;transition:color var(--tr)}
+.footer .fbot-r button:hover,.footer .fbot-r a:hover{color:#c4c9cc}
+@media(max-width:1024px){
+  .ft-top{grid-template-columns:1fr 1fr}
+  .ft-msg{grid-column:1/-1}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .ft-grid .ft-cats{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .ft-top{grid-template-columns:1fr;gap:22px;padding:32px 0 26px}
+  .ft-tel{font-size:24px}
+  .ft-msg .ft-btn{flex:1 1 140px;justify-content:center}
+  .ft-grid{grid-template-columns:1fr;gap:26px;padding:28px 0}
+  .footer .fcol li a,.footer .fcol li button,.footer .fcol li span{padding:7px 0;font-size:14px}
+  .footer .fbot{flex-direction:column;align-items:flex-start;padding-bottom:calc(84px + var(--safe-b))}
+}
+
+/* ===== Назад / Наверх ===== */
+.fnav{position:fixed;left:20px;bottom:calc(24px + var(--safe-b));z-index:180;display:flex;flex-direction:column;gap:10px;transition:opacity .3s}
+.fnav button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card-bg);color:var(--text1);border:1px solid var(--border);box-shadow:0 4px 16px rgba(0,0,0,.12);transition:border-color var(--tr),color var(--tr),transform var(--tr)}
+.fnav button:hover{border-color:var(--c2);color:var(--c2);transform:translateY(-1px)}
+.fnav button[hidden]{display:none}
+.fwa{transition:transform var(--tr),opacity .3s}
+.at-end .fnav,.at-end .fwa{opacity:.35}
+.at-end .fnav:hover,.at-end .fwa:hover{opacity:1}
+@media(max-width:760px){.fnav{left:14px;bottom:calc(14px + var(--safe-b))}.fnav button{width:42px;height:42px}}
+
+/* ===== Широкие экраны ПК ===== */
+@media(min-width:1440px){
+  .wrap{max-width:1400px;padding:0 32px}
+}
+@media(min-width:1700px){
+  .wrap{max-width:1640px;padding:0 40px}
+  body{font-size:15px}
+  .pgrid{grid-template-columns:repeat(5,1fr);gap:16px}
+  .cgrid{grid-template-columns:repeat(6,1fr)}
+  .hero{padding:48px 56px}
+  .ft-tel{font-size:30px}
+}
+@media(min-width:2100px){
+  .wrap{max-width:1960px;padding:0 48px}
+  .pgrid{grid-template-columns:repeat(6,1fr);gap:18px}
+}
 </style>
 </head>
 <body>
@@ -830,58 +910,56 @@ main{padding:22px 0 56px}
 <!-- FOOTER -->
 <footer class="footer">
   <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <a href="#" class="logo" data-act="page" data-page="main">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="#" class="logo" data-act="page" data-page="main" aria-label="JOHNGALTAZ — на главную">
           <img src="logo.png" alt="JOHNGALTAZ" onerror="this.remove()"/>
           <span class="logo-text">JOHNGALTAZ</span>
         </a>
-        <p class="fabout">Официальный импортёр игровых ноутбуков и оборудования в Казахстане.<br>ИП «JOHNGALTAZ» · БИН: 990819301421</p>
-        <div class="fsoc">
-          <a href="https://wa.me/77470436747" class="sbtn wa" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          </a>
-          <a href="https://t.me/+77470436747" class="sbtn tg" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          </a>
-        </div>
+        <p>Официальный импортёр игровых ноутбуков и оборудования в Казахстане. Гарантия, рассрочка Kaspi, доставка по всему Казахстану.</p>
       </div>
-      <div class="fcol"><h4>Каталог</h4><ul>
-        <li><button data-act="cat" data-cat="laptop">Игровые ноутбуки</button></li>
-        <li><button data-act="cat" data-cat="monitor">Мониторы</button></li>
-        <li><button data-act="cat" data-cat="audio">Аудио</button></li>
-        <li><button data-act="cat" data-cat="drone">Дроны</button></li>
-        <li><button data-act="cat" data-cat="gadget">Гаджеты</button></li>
-        <li><button data-act="cat" data-cat="all">Все товары</button></li>
+      <div class="ft-call">
+        <span class="ft-lbl">Звоните и пишите</span>
+        <a class="ft-tel" href="tel:+77470436747">+7 747 043 67 47</a>
+        <span class="ft-hours">пн–пт 9:00–19:00, Алматы</span>
+      </div>
+      <div class="ft-msg">
+        <a class="ft-btn wa" href="https://wa.me/77470436747" target="_blank" rel="noopener"><svg width="18" height="18" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
+        <a class="ft-btn tg" href="https://t.me/+77470436747" target="_blank" rel="noopener"><svg width="18" height="18" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
+      </div>
+    </div>
+    <div class="ft-grid">
+      <div class="fcol ft-cats"><h4>Каталог</h4><ul id="ftCats">
+        <li><button data-act="cat" data-cat="all" data-i18n="c_all">Все товары</button></li>
       </ul></div>
       <div class="fcol"><h4>Покупателям</h4><ul>
         <li><button data-act="page" data-page="delivery">Доставка и оплата</button></li>
         <li><button data-act="page" data-page="warranty">Гарантия и возврат</button></li>
         <li><button data-act="page" data-page="preorder">Предзаказ</button></li>
         <li><button data-act="page" data-page="kaspi">Рассрочка Kaspi</button></li>
-        <li><button data-act="kaspi">Оплата через Kaspi (QR)</button></li>
-        <li><button data-act="page" data-page="b2b">Юр. лица / КП</button></li>
+        <li><button data-act="kaspi">Оплата через Kaspi QR</button></li>
+        <li><button data-act="page" data-page="b2b">Юр. лица и КП</button></li>
         <li><button data-act="page" data-page="about">О компании</button></li>
+        <li><button data-act="page" data-page="compare">Сравнение товаров</button></li>
       </ul></div>
-      <div class="fcol"><h4>Контакты</h4><ul>
-        <li><a href="tel:+77470436747">+7 747 043 67 47</a></li>
-        <li><span>Алматы, Казахстан</span></li>
-        <li><span>пн–пт 9:00–19:00</span></li>
-        <li><a class="al" href="https://wa.me/77470436747" target="_blank" rel="noopener">Написать в WhatsApp</a></li>
-        <li><a class="al" href="https://t.me/+77470436747" target="_blank" rel="noopener">Написать в Telegram</a></li>
-        <li><a href="https://kaspi.kz/shop/search/?q=%3AallMerchants%3A30093000" target="_blank" rel="noopener">Kaspi магазин</a></li>
-        <li><a href="https://m.halykmarket.kz/merchant/27172" target="_blank" rel="noopener">Halyk Market</a></li>
-      </ul></div>
+      <div class="fcol"><h4>Мы на маркетплейсах</h4>
+        <div class="ft-mk">
+          <a href="https://kaspi.kz/shop/search/?q=%3AallMerchants%3A30093000" target="_blank" rel="noopener"><span>Kaspi магазин<small>отзывы и рассрочка</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://m.halykmarket.kz/merchant/27172" target="_blank" rel="noopener"><span>Halyk Market<small>покупка в рассрочку</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
     </div>
     <div class="fbot">
-      <div class="fbot-l">© 2026 JOHNGALTAZ. Все права защищены.</div>
+      <div class="fbot-l"><span>© <span id="ftYear">2026</span> JOHNGALTAZ. Все права защищены.</span><span>ИП «JOHNGALTAZ», БИН 990819301421</span></div>
       <div class="fbot-r">
         <button data-act="note" data-msg="Документ будет размещён позже">Политика конфиденциальности</button>
         <button data-act="note" data-msg="Документ будет размещён позже">Пользовательское соглашение</button>
+        <a href="https://www.anuken.kz" target="_blank" rel="noopener">Разработка сайта Anuken.kz</a>
       </div>
     </div>
   </div>
 </footer>
+<div class="fnav"><button class="fnav-back" type="button" aria-label="Назад" title="Назад" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="fnav-up" type="button" aria-label="Наверх" title="Наверх" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
 
 <a class="fwa" href="https://wa.me/77470436747" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -1409,11 +1487,13 @@ function imgNext(el){
   el.dataset.e=i;el.src=el.dataset.base+IMG_EXT[i];
 }
 function imgTag(p,withPh){
-  return (withPh===false?'':`<span class="pimg-ph">${t('photo')}</span>`)+
-    (p.img?`<img src="${esc(p.img)}.webp" data-base="${esc(p.img)}" data-e="0" alt="${esc(p.name)}" loading="lazy" onerror="imgNext(this)"/>`:'');
+  const ph=withPh===false?'':`<span class="pimg-ph">${t('photo')}</span>`;
+  if(p.img&&/^https:/.test(p.img))return ph+`<img src="${esc(p.img)}" alt="${esc(p.name||p.short)}" loading="lazy" onerror="this.remove()"/>`;
+  return ph+
+    (p.img?`<img src="${esc(p.img)}.webp" data-base="${esc(p.img)}" data-e="0" alt="${esc(p.name||p.short)}" loading="lazy" onerror="imgNext(this)"/>`:'');
 }
 function tagHTML(tag){
-  const m={'Предзаказ':'tag-d','RTX 5070Ti':'tag-r','240Hz':'tag-o','300Hz':'tag-o','Скоро':'tag-o','В наличии':'tag-g'};
+  const m={'Новинка':'tag-r','Предзаказ':'tag-d','RTX 5070Ti':'tag-r','240Hz':'tag-o','300Hz':'tag-o','Скоро':'tag-o','В наличии':'tag-g'};
   return `<span class="tag ${m[tag]||'tag-d'}">${esc(tag)}</span>`;
 }
 function cardHTML(p){
@@ -1427,7 +1507,7 @@ function cardHTML(p){
     </button>
     <div class="pbody">
       <div class="pbrand">${esc(p.brand)}</div>
-      <button class="pname" data-act="open" data-id="${p.id}">${esc(p.short)}</button>
+      <button class="pname" data-act="open" data-id="${p.id}">${esc(p.short||p.name)}</button>
       <div class="pspecs">${p.specs.map(s=>`<span class="spec">${esc(s)}</span>`).join('')}</div>
       <div class="pprice">${fmt(p.price)}</div>
       <div class="pavail ${p.inStock?'av-in':'av-pre'}">${p.inStock?t('instock'):t('preorder_badge')}</div>
@@ -1445,7 +1525,7 @@ function cardHTML(p){
 }
 
 /* ============ КАТАЛОГ ============ */
-const isNew=p=>p.tags.includes('Скоро')||p.tags.includes('RTX 5070Ti')||p.tags.includes('300Hz');
+const isNew=p=>p.tags.includes('Новинка')||p.tags.includes('Скоро')||p.tags.includes('RTX 5070Ti')||p.tags.includes('300Hz');
 function currentList(){
   let list=S.cat==='all'?P.slice():S.cat==='new'?P.filter(isNew):P.filter(p=>p.cat===S.cat);
   const pr=p=>p.price||0;
@@ -1897,12 +1977,100 @@ window.addEventListener('scroll',()=>{
   lastY=y;
 },{passive:true});
 
+
+/* ============ КАТАЛОГ ИЗ АДМИН-ПАНЕЛИ ============ */
+const CATALOG_API='https://johngaltaz.vercel.app/api/catalog';
+const CAT_ICON={};
+$$('.ccat[data-cat]').forEach(b=>{const ci=b.querySelector('.ci');if(ci)CAT_ICON[b.dataset.cat]=ci.innerHTML});
+const ICON_DEF='<svg viewBox="0 0 32 32" fill="none" stroke="var(--text1)" stroke-width="1.5"><path d="M5 10l11-6 11 6v12l-11 6-11-6z"/><path d="M5 10l11 6 11-6M16 16v12"/></svg>';
+let CATS=[];
+function buildCats(cats){
+  CATS=cats;
+  CATS_ALL.length=0;CATS_ALL.push('all','new',...cats.map(c=>c.id));
+  cats.forEach(c=>{RU['c_'+c.id]=c.ru;I18N.kz['c_'+c.id]=c.kz||c.ru;I18N.en['c_'+c.id]=c.en||c.ru});
+  const nb=c=>`<button class="nav-btn" data-act="cat" data-cat="${esc(c.id)}" data-i18n="c_${esc(c.id)}">${esc(c.ru)}</button>`;
+  const nav=$('#mainNav');
+  if(nav){
+    const keep=$$('.nav-btn',nav).filter(b=>!b.dataset.cat||b.dataset.cat==='all'||b.dataset.cat==='new');
+    nav.innerHTML='';
+    const all=keep.find(b=>b.dataset.cat==='all');if(all)nav.append(all);
+    nav.insertAdjacentHTML('beforeend',cats.map(nb).join(''));
+    keep.filter(b=>b!==all).forEach(b=>nav.append(b));
+  }
+  const fl=$('.filters');
+  if(fl){
+    $$('.fc[data-cat]',fl).filter(b=>b.dataset.cat!=='all').forEach(b=>b.remove());
+    const anchor=$('.fc.acc',fl)||$('.sort',fl);
+    anchor.insertAdjacentHTML('beforebegin',cats.map(c=>`<button class="fc" data-act="cat" data-cat="${esc(c.id)}" data-i18n="c_${esc(c.id)}">${esc(c.ru)}</button>`).join(''));
+  }
+  const cg=$('.cgrid');
+  if(cg){
+    const feat=cats.some(c=>c.id==='laptop')?'laptop':'';
+    cg.innerHTML=cats.map(c=>`<button class="ccat${c.id===feat?' feat':''}" data-act="cat" data-cat="${esc(c.id)}">
+        <div class="ci">${CAT_ICON[c.id]||ICON_DEF}</div>
+        <div class="cn" data-i18n="c_${esc(c.id)}">${esc(c.ru)}</div><div class="cs" data-count="${esc(c.id)}"></div>
+      </button>`).join('');
+  }
+  fitCats();
+  const fc=$('#ftCats');
+  if(fc)fc.innerHTML=cats.map(c=>`<li><button data-act="cat" data-cat="${esc(c.id)}" data-i18n="c_${esc(c.id)}">${esc(c.ru)}</button></li>`).join('')+
+    `<li><button data-act="cat" data-cat="all" data-i18n="c_all">${esc(t('c_all'))}</button></li>`;
+}
+function fitCats(){
+  const cg=$('.cgrid');if(!cg)return;
+  const tiles=$$('.ccat',cg);tiles.forEach(t=>t.style.gridColumn='');
+  const cols=getComputedStyle(cg).gridTemplateColumns.split(' ').filter(Boolean).length||1;
+  const left=tiles.length%cols;
+  if(!left||!tiles.length)return;
+  const f=$('.ccat.feat',cg)||tiles[0];
+  f.style.gridColumn='span '+Math.min(cols,1+cols-left);
+}
+window.addEventListener('resize',fitCats);
+function applyCatalog(d){
+  if(!d||!Array.isArray(d.cats)||!Array.isArray(d.products)||!d.cats.length)return;
+  const vis=new Set(d.cats.filter(c=>!c.hidden).map(c=>c.id));
+  const list=d.products.filter(p=>!p.hidden&&vis.has(p.cat)).map(p=>Object.assign({brand:'',name:'',short:'',price:null,kaspi:'',reviews:0,inStock:false,img:'',tags:[],keywords:[],specs:[],table:[]},p));
+  P.length=0;P.push(...list);
+  buildCats(d.cats.filter(c=>!c.hidden));
+  S.cart=S.cart.filter(i=>byId(i.id));S.fav=S.fav.filter(byId);S.cmp=S.cmp.filter(byId);save();
+  if(!CATS_ALL.includes(S.cat))S.cat='all';
+  applyLang();
+  const h=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));
+  if(h.startsWith('cat/'))applyCat(h.slice(4));
+}
+function loadCatalog(){
+  fetch(CATALOG_API,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(applyCatalog).catch(()=>{});
+}
+
+/* ============ НАЗАД / НАВЕРХ ============ */
+(function(){
+  const up=$('.fnav-up'),back=$('.fnav-back'),wa=$('.fwa');
+  let navs=0;
+  window.addEventListener('hashchange',()=>{navs++;upd()});
+  function upd(){
+    const y=window.scrollY,vh=window.innerHeight,H=document.documentElement.scrollHeight;
+    if(up)up.hidden=y<vh*.8;
+    if(back)back.hidden=!(location.hash&&location.hash.length>1);
+    document.documentElement.classList.toggle('at-end',y+vh>=H-140);
+  }
+  if(up)up.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  if(back)back.addEventListener('click',()=>{if(navs>0&&history.length>1)history.back();else go('')});
+  let tk=false;
+  window.addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;upd()})}},{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+  const yr=$('#ftYear');if(yr)yr.textContent=new Date().getFullYear();
+})();
+
 /* ============ СТАРТ ============ */
 applyTheme(store.get('jga-theme','light')==='dark');
 setCurrency(S.cur);
 applyLang();
+buildCats($$('#mainNav .nav-btn[data-cat]').map(b=>b.dataset.cat).filter(c=>c!=='all'&&c!=='new').map(id=>({id,ru:RU['c_'+id]||id,kz:I18N.kz['c_'+id],en:I18N.en['c_'+id]})));
+applyLang();
 route(false);
 loadRates();
+loadCatalog();
 </script>
 </body>
 </html>
