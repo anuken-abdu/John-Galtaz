@@ -1434,7 +1434,7 @@ function applyLang(){
 
 /* ============ ВАЛЮТА ============ */
 const SYM={KZT:'₸',RUB:'₽',USD:'$'};
-const RATES={KZT:1,RUB:0.248,USD:0.00195};
+const RATES={KZT:1,RUB:0.155,USD:0.00194}; // запасные значения, пока не загрузился актуальный курс
 function fmt(kzt){
   if(kzt==null||kzt===0)return t('price_ask');
   const x=kzt*(RATES[S.cur]||1);
@@ -1447,19 +1447,29 @@ function setCurrency(code){
   $$('#curSw button').forEach(b=>b.classList.toggle('on',b.dataset.cur===code));
   renderAll();
 }
+// курсы: официальный курс Нацбанка РК через наш сервер, запасной — open.er-api.com; обновляются каждые 30 минут
 async function loadRates(){
   const st=$('#rateStatus');
+  const ok=(src,usd)=>{st.textContent='✓';st.style.color='#22a06b';st.title='Курс '+src+(usd?': 1 $ = '+Math.round(usd*100)/100+' ₸':'');renderAll();};
   try{
-    const r=await fetch('https://open.er-api.com/v6/latest/KZT');
-    const d=await r.json();
+    const d=await fetch(CATALOG_API.replace('/api/catalog','/api/rates'),{cache:'no-cache'}).then(r=>r.json());
+    if(!d||!d.ok||!d.USD||!d.RUB)throw 0;
+    RATES.RUB=d.RUB;RATES.USD=d.USD;store.set('jga-rates',{RUB:d.RUB,USD:d.USD,at:Date.now()});
+    return ok(d.src,d.kzt&&d.kzt.USD);
+  }catch(e){}
+  try{
+    const d=await fetch('https://open.er-api.com/v6/latest/KZT').then(r=>r.json());
     if(!d||d.result!=='success'||!d.rates)throw 0;
     RATES.RUB=d.rates.RUB;RATES.USD=d.rates.USD;
-    st.textContent='✓';st.style.color='#22a06b';st.title='Курс актуальный';
+    return ok('open.er-api.com',1/d.rates.USD);
   }catch(e){
+    const c=store.get('jga-rates',null);
+    if(c&&c.USD){RATES.RUB=c.RUB;RATES.USD=c.USD;}
     st.textContent='~';st.style.color='#f59e0b';st.title='Курс приблизительный';
   }
   renderAll();
 }
+setInterval(()=>{if(!document.hidden&&S.cur!=='KZT')loadRates()},30*60*1000);
 
 /* ============ ТЕМА ============ */
 function applyTheme(dark){
