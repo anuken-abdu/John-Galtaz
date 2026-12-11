@@ -332,7 +332,8 @@ main{padding:22px 0 56px}
 .qo-acts .btn{flex:1;padding:12px}
 
 /* KASPI */
-.kaspi-qr{display:block;margin:0 auto 14px;max-width:280px;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--r8);cursor:zoom-in}
+.kaspi-qr{display:block;margin:0 auto 14px;max-width:220px;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--r8);cursor:pointer}
+.kaspi-pay{display:flex;width:100%;min-height:50px;margin:0 0 16px;font-size:15px}
 .kaspi-comment label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-weight:500}
 .kaspi-copy-row{display:flex;gap:8px}
 .kaspi-copy-row input{flex:1;min-width:0;padding:11px 12px;border:1.5px solid var(--nd1);border-radius:var(--r6);font-size:13px;font-family:var(--fb);background:var(--bg);color:var(--text1);outline:none}
@@ -1059,9 +1060,10 @@ main{padding:22px 0 56px}
       <h3>Оплата через Kaspi</h3>
       <button class="qo-close" data-act="closekaspi" aria-label="Закрыть">×</button>
     </div>
-    <p class="qo-sub">Отсканируйте QR в приложении Kaspi.kz или переведите по реквизитам. В комментарии к переводу укажите товар — так заказ обработают быстрее.</p>
-    <a id="kaspiQrLink" href="images/kaspi-qr.png" target="_blank" rel="noopener" title="Открыть QR крупно">
-      <img class="kaspi-qr" src="images/kaspi-qr.png" alt="Kaspi QR — JOHNGALTAZ, ИП JOHNGALTAZ, Алматы"/>
+    <p class="qo-sub">Нажмите «Оплатить в Kaspi» — откроется оплата в приложении Kaspi.kz. С компьютера отсканируйте QR камерой телефона. В комментарии к оплате укажите товар — так заказ обработают быстрее.</p>
+    <a class="btn btn-red kaspi-pay" href="https://pay.kaspi.kz/pay/mkdzrs7h" target="_blank" rel="noopener">Оплатить в Kaspi</a>
+    <a id="kaspiQrLink" href="https://pay.kaspi.kz/pay/mkdzrs7h" target="_blank" rel="noopener" title="Оплата в Kaspi">
+      <img class="kaspi-qr" src="images/kaspi-qr.png?v=2" width="280" height="280" alt="QR для оплаты в Kaspi — JOHNGALTAZ"/>
     </a>
     <div class="kaspi-comment">
       <label for="kaspiComment">Комментарий к переводу (скопируйте и вставьте):</label>
