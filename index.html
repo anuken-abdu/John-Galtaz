@@ -1434,7 +1434,7 @@ function applyLang(){
 
 /* ============ ВАЛЮТА ============ */
 const SYM={KZT:'₸',RUB:'₽',USD:'$'};
-const RATES={KZT:1,RUB:0.155,USD:0.00194}; // запасные значения, пока не загрузился актуальный курс
+const RATES={KZT:1,RUB:0.1767,USD:0.002144}; // запасные значения, пока не загрузился актуальный курс
 function fmt(kzt){
   if(kzt==null||kzt===0)return t('price_ask');
   const x=kzt*(RATES[S.cur]||1);
