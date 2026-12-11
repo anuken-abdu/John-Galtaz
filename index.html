@@ -1702,8 +1702,8 @@ function openModal(id){
       <div class="m-price">${fmt(p.price)}</div>
       ${p.kaspi?`<div class="m-kaspi">${t('kaspi_lbl')} ${esc(p.kaspi)}</div>`:''}
       <div class="m-avail ${p.inStock?'av-in':'av-pre'}">${p.inStock?t('instock'):t('preorder_badge')}</div>
-      <div class="m-specs-t">${t('specs')}</div>
-      <table class="m-tbl">${p.table.map(r=>`<tr><td>${esc(r[0])}</td><td><strong>${esc(r[1])}</strong></td></tr>`).join('')}</table>
+      ${p.table&&p.table.length?`<div class="m-specs-t">${t('specs')}</div>
+      <table class="m-tbl">${p.table.map(r=>`<tr><td>${esc(r[0])}</td><td><strong>${esc(r[1])}</strong></td></tr>`).join('')}</table>`:''}
       <div class="m-acts">
         ${p.price
           ?`<button class="btn btn-red" data-act="add" data-id="${p.id}">${t('add')}</button>

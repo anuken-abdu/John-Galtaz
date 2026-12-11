@@ -33,7 +33,40 @@ function getSeed() {
   return JSON.parse(JSON.stringify(seed));
 }
 
+// Обновления каталога из прайса клиента: применяются к текущему каталогу один раз, по id товара.
+// Меняются цена, названия, бренд, короткие характеристики и таблица характеристик; фото, раздел и наличие не трогаются.
+const IMPORTS = ["import-2026-12-11"];
+function applyImports(data) {
+  data.imports = Array.isArray(data.imports) ? data.imports : [];
+  let changed = false;
+  for (const name of IMPORTS) {
+    if (data.imports.includes(name)) continue;
+    let upd; try { upd = require("../data/" + name + ".json"); } catch (e) { continue; }
+    for (const p of data.products || []) {
+      const u = upd[String(p.id)]; if (!u) continue;
+      if (u.price) p.price = u.price;
+      if (u.name) p.name = u.name;
+      if (u.short) p.short = u.short;
+      if (u.brand) p.brand = u.brand;
+      if (Array.isArray(u.specs) && u.specs.length) p.specs = u.specs;
+      if (Array.isArray(u.table) && u.table.length) p.table = u.table;
+      if (u.sku) { p.sku = u.sku; const k = Array.isArray(p.keywords) ? p.keywords : []; if (!k.includes(u.sku)) p.keywords = k.concat(u.sku); }
+    }
+    data.imports.push(name); changed = true;
+  }
+  return changed;
+}
+
 async function readCatalog() {
+  const data = await readRaw();
+  if (applyImports(data) && process.env.BLOB_READ_WRITE_TOKEN) {
+    // сохраняем сразу, чтобы импорт выполнился один раз
+    await writeCatalog(clean(data)).catch(() => {});
+  }
+  return data;
+}
+
+async function readRaw() {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return getSeed();
   try {
     let url = blobBase() + "/" + CATALOG;
@@ -92,12 +125,13 @@ function clean(input) {
       tags: (Array.isArray(p.tags) ? p.tags : []).map((t) => str(t, 30)).filter(Boolean).slice(0, 4),
       kaspi: str(p.kaspi, 60), reviews: Math.max(0, parseInt(p.reviews, 10) || 0),
       specs: (Array.isArray(p.specs) ? p.specs : []).map((t) => str(t, 40)).filter(Boolean).slice(0, 6),
-      table: (Array.isArray(p.table) ? p.table : []).filter((r) => Array.isArray(r) && r[0]).map((r) => [str(r[0], 60), str(r[1], 160)]).slice(0, 30),
-      keywords: (Array.isArray(p.keywords) ? p.keywords : []).map((t) => str(t, 60)).filter(Boolean).slice(0, 10),
+      table: (Array.isArray(p.table) ? p.table : []).filter((r) => Array.isArray(r) && r[0]).map((r) => [str(r[0], 80), str(r[1], 400)]).slice(0, 80),
+      keywords: (Array.isArray(p.keywords) ? p.keywords : []).map((t) => str(t, 60)).filter(Boolean).slice(0, 12),
+      sku: str(p.sku, 40),
       hidden: !!p.hidden,
     });
   }
-  return { v: 1, updated: Date.now(), cats, products };
+  return { v: 1, updated: Date.now(), imports: (Array.isArray(input.imports) ? input.imports : []).map((x) => str(x, 40)).slice(0, 50), cats, products };
 }
 
 async function body(req) {
