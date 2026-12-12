@@ -298,6 +298,14 @@ main{padding:22px 0 56px}
 .m-img{position:relative;background:var(--bg2);border-radius:var(--r8);height:260px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text3);overflow:hidden;padding:10px}
 .m-img img{max-width:100%;max-height:100%;object-fit:contain}
 .m-rev{font-size:12px;color:var(--text2);margin-top:8px}
+.ci{color:var(--text1)}.ccat.feat .ci{color:#fff}.ci img{width:32px;height:32px;object-fit:contain}
+.m-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.m-th{flex:0 0 64px;height:48px;border:1.5px solid var(--border);border-radius:6px;background:#fff;padding:2px;cursor:pointer;overflow:hidden}
+.m-th img{width:100%;height:100%;object-fit:contain}
+.m-th.on{border-color:var(--c2)}
+.m-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.92);color:#0B1416;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;line-height:1}
+.m-nav:hover{border-color:var(--c2)}.m-prev{left:8px}.m-next{right:8px}
+.m-cnt{position:absolute;right:10px;bottom:8px;z-index:2;font-size:11px;color:var(--text2);background:rgba(255,255,255,.9);padding:2px 8px;border-radius:10px}
 .m-info{padding:20px 24px 24px}
 .m-brand{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
 .m-name{font-family:var(--fh);font-size:18px;font-weight:600;line-height:1.3;margin-bottom:10px}
@@ -1079,6 +1087,7 @@ main{padding:22px 0 56px}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="cat-icons.js"></script>
 <script>
 /* ============ КАТАЛОГ ============ */
 const P=[
@@ -1499,16 +1508,24 @@ const anyOverlayOpen=()=>!!($('.drawer.open')||$('#modalOv').classList.contains(
 
 /* ============ КАРТОЧКА ТОВАРА ============ */
 const IMG_EXT=['.webp','.jpg','.jpeg','.png'];
+function imgPh(el){
+  const box=el.parentNode;el.remove();
+  if(box&&box.matches('.pimg,.m-img')&&!box.querySelector('img,.pimg-ph'))box.insertAdjacentHTML('afterbegin',`<span class="pimg-ph">${t('photo')}</span>`);
+}
 function imgNext(el){
   const i=(+el.dataset.e||0)+1;
-  if(i>=IMG_EXT.length){el.remove();return}
+  if(i>=IMG_EXT.length){imgPh(el);return}
   el.dataset.e=i;el.src=el.dataset.base+IMG_EXT[i];
 }
+function pImgs(p){const a=(Array.isArray(p.imgs)?p.imgs:[]).filter(Boolean);return a.length?a:(p.img?[p.img]:[])}
+function imgOne(src,alt,lazy){
+  if(/^https:/.test(src))return `<img src="${esc(src)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''} onerror="imgPh(this)"/>`;
+  return `<img src="${esc(src)}.webp" data-base="${esc(src)}" data-e="0" alt="${esc(alt)}"${lazy?' loading="lazy"':''} onerror="imgNext(this)"/>`;
+}
 function imgTag(p,withPh){
-  const ph=withPh===false?'':`<span class="pimg-ph">${t('photo')}</span>`;
-  if(p.img&&/^https:/.test(p.img))return ph+`<img src="${esc(p.img)}" alt="${esc(p.name||p.short)}" loading="lazy" onerror="this.remove()"/>`;
-  return ph+
-    (p.img?`<img src="${esc(p.img)}.webp" data-base="${esc(p.img)}" data-e="0" alt="${esc(p.name||p.short)}" loading="lazy" onerror="imgNext(this)"/>`:'');
+  const src=pImgs(p)[0];
+  if(src)return imgOne(src,p.name||p.short,true);
+  return withPh===false?'':`<span class="pimg-ph">${t('photo')}</span>`;
 }
 function tagHTML(tag){
   const m={'Новинка':'tag-r','Предзаказ':'tag-d','RTX 5070Ti':'tag-r','240Hz':'tag-o','300Hz':'tag-o','Скоро':'tag-o','В наличии':'tag-g'};
@@ -1704,7 +1721,7 @@ function openModal(id){
   S.modal=id;
   $('#modalBody').innerHTML=`
     <div class="m-gallery">
-      <div class="m-img">${imgTag(p)}</div>
+      ${galHTML(p)}
       ${p.reviews?`<div class="m-rev">${p.reviews} ${t('reviews')}</div>`:''}
     </div>
     <div class="m-info">
@@ -1732,6 +1749,25 @@ function openModal(id){
   $('#modalOv').classList.add('open');
   lock(true);
 }
+function galHTML(p){
+  const L=pImgs(p);
+  if(L.length<2)return `<div class="m-img">${imgTag(p)}</div>`;
+  return `<div class="m-img" id="mImg" data-i="0">${imgOne(L[0],p.name||p.short)}
+      <button class="m-nav m-prev" data-act="gal" data-d="-1" aria-label="Предыдущее фото">‹</button>
+      <button class="m-nav m-next" data-act="gal" data-d="1" aria-label="Следующее фото">›</button>
+      <span class="m-cnt" id="mCnt">1 / ${L.length}</span></div>
+    <div class="m-thumbs">${L.map((u,i)=>`<button class="m-th${i?'':' on'}" data-act="gal" data-i="${i}" aria-label="Фото ${i+1}">${imgOne(u,'',true)}</button>`).join('')}</div>`;
+}
+function galGo(i){
+  const p=byId(S.modal),box=$('#mImg');if(!p||!box)return;
+  const L=pImgs(p);i=(i+L.length)%L.length;box.dataset.i=i;
+  const old=box.querySelector('img,.pimg-ph');if(old)old.remove();
+  box.insertAdjacentHTML('afterbegin',imgOne(L[i],p.name||p.short));
+  $('#mCnt').textContent=(i+1)+' / '+L.length;
+  $$('.m-th').forEach((b,j)=>b.classList.toggle('on',j===i));
+}
+(function(){let x0=null;document.addEventListener('touchstart',e=>{x0=e.target.closest('#mImg')?e.touches[0].clientX:null},{passive:true});
+document.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){const b=$('#mImg');if(b)galGo(+b.dataset.i+(dx<0?1:-1))}},{passive:true})})();
 function updModalBtns(){
   if(!S.modal)return;
   const w=$('#mWish'),c=$('#mCmp');
@@ -1860,7 +1896,7 @@ function runSearch(q){
     drop.innerHTML=`<div class="srch-empty">${t('nothing')}</div>`;
   }else{
     drop.innerHTML=searchHits.map(p=>`<button class="sri" data-act="open" data-id="${p.id}">
-      <span class="sri-img">${p.img?`<img src="${esc(p.img)}.webp" data-base="${esc(p.img)}" data-e="0" alt="" loading="lazy" onerror="imgNext(this)"/>`:''}</span>
+      <span class="sri-img">${pImgs(p)[0]?imgOne(pImgs(p)[0],'',true):''}</span>
       <span>
         <span class="sri-name">${esc(p.name)}</span>
         <span class="sri-price">${fmt(p.price)}</span>
@@ -1915,7 +1951,7 @@ function route(scroll){
 /* ============ ОБЩИЙ РЕНДЕР ============ */
 function renderAll(){
   renderGrid();renderCounts();renderCart();renderFav();renderCompare();updBadges();updModalBtns();
-  const priced=P.filter(p=>p.price).map(p=>p.price);
+  const priced=P.filter(p=>p.price&&p.cat==='laptop').map(p=>p.price);
   if(priced.length){
     const cheapest=Math.min(...priced);
     $('#heroPrice').textContent=fmt(cheapest);
@@ -1931,6 +1967,7 @@ const ACTS={
   page:el=>go(el.dataset.page==='main'?'':el.dataset.page),
   cat:el=>go(el.dataset.cat==='all'?'':'cat/'+el.dataset.cat),
   open:el=>{closeSearch();closeDrawers();openModal(+el.dataset.id)},
+  gal:el=>{const b=$('#mImg');if(!b)return;galGo(el.dataset.i!=null?+el.dataset.i:+b.dataset.i+(+el.dataset.d))},
   add:el=>addToCart(+el.dataset.id),
   wish:el=>toggleWish(+el.dataset.id),
   cmp:el=>toggleCmp(+el.dataset.id),
@@ -2002,6 +2039,11 @@ const CAT_ICON={};
 $$('.ccat[data-cat]').forEach(b=>{const ci=b.querySelector('.ci');if(ci)CAT_ICON[b.dataset.cat]=ci.innerHTML});
 const ICON_DEF='<svg viewBox="0 0 32 32" fill="none" stroke="var(--text1)" stroke-width="1.5"><path d="M5 10l11-6 11 6v12l-11 6-11-6z"/><path d="M5 10l11 6 11-6M16 16v12"/></svg>';
 let CATS=[];
+function catIco(c){
+  if(c.iconImg&&/^https:\/\/[a-z0-9.-]+\.vercel-storage\.com\//.test(c.iconImg))return `<img src="${esc(c.iconImg)}" alt="" loading="lazy">`;
+  const j=window.jgIcon;
+  return (j&&c.icon&&j(c.icon))||CAT_ICON[c.id]||(j&&j(c.id))||ICON_DEF;
+}
 function buildCats(cats){
   CATS=cats;
   CATS_ALL.length=0;CATS_ALL.push('all','new',...cats.map(c=>c.id));
@@ -2025,7 +2067,7 @@ function buildCats(cats){
   if(cg){
     const feat=cats.some(c=>c.id==='laptop')?'laptop':'';
     cg.innerHTML=cats.map(c=>`<button class="ccat${c.id===feat?' feat':''}" data-act="cat" data-cat="${esc(c.id)}">
-        <div class="ci">${CAT_ICON[c.id]||ICON_DEF}</div>
+        <div class="ci">${catIco(c)}</div>
         <div class="cn" data-i18n="c_${esc(c.id)}">${esc(c.ru)}</div><div class="cs" data-count="${esc(c.id)}"></div>
       </button>`).join('');
   }
@@ -2047,7 +2089,7 @@ window.addEventListener('resize',fitCats);
 function applyCatalog(d){
   if(!d||!Array.isArray(d.cats)||!Array.isArray(d.products)||!d.cats.length)return;
   const vis=new Set(d.cats.filter(c=>!c.hidden).map(c=>c.id));
-  const list=d.products.filter(p=>!p.hidden&&vis.has(p.cat)).map(p=>Object.assign({brand:'',name:'',short:'',price:null,kaspi:'',reviews:0,inStock:false,img:'',tags:[],keywords:[],specs:[],table:[]},p));
+  const list=d.products.filter(p=>!p.hidden&&vis.has(p.cat)).map(p=>Object.assign({brand:'',name:'',short:'',price:null,kaspi:'',reviews:0,inStock:false,img:'',imgs:[],tags:[],keywords:[],specs:[],table:[]},p));
   P.length=0;P.push(...list);
   buildCats(d.cats.filter(c=>!c.hidden));
   S.cart=S.cart.filter(i=>byId(i.id));S.fav=S.fav.filter(byId);S.cmp=S.cmp.filter(byId);save();

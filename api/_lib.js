@@ -85,17 +85,19 @@ async function readRaw() {
 
 async function writeCatalog(data) {
   const body = JSON.stringify(data);
-  await put(CATALOG, body, {
+  // основная запись и резервная копия (на случай ошибки клиента) идут одновременно
+  const main = put(CATALOG, body, {
     access: "public", addRandomSuffix: false, allowOverwrite: true,
     contentType: "application/json; charset=utf-8", cacheControlMaxAge: 60,
   });
-  // резервная копия на случай ошибки клиента
-  await put(`backup/catalog-${new Date().toISOString().slice(0, 13)}.json`, body, {
+  const backup = put(`backup/catalog-${new Date().toISOString().slice(0, 13)}.json`, body, {
     access: "public", addRandomSuffix: false, allowOverwrite: true,
     contentType: "application/json; charset=utf-8",
   }).catch(() => {});
+  await Promise.all([main, backup]);
 }
 
+const BLOB_IMG = /^https:\/\/[a-z0-9.-]+\.vercel-storage\.com\//;
 const str = (v, max = 300) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 const slug = (v) => str(v, 40).toLowerCase().replace(/[^a-z0-9_-]/g, "");
 
@@ -107,7 +109,9 @@ function clean(input) {
     const id = slug(c.id);
     if (!id || seen.has(id) || id === "all" || id === "new") continue;
     seen.add(id);
-    cats.push({ id, ru: str(c.ru, 60) || id, kz: str(c.kz, 60), en: str(c.en, 60), hidden: !!c.hidden });
+    const iconImg = str(c.iconImg, 400);
+    cats.push({ id, ru: str(c.ru, 60) || id, kz: str(c.kz, 60), en: str(c.en, 60), hidden: !!c.hidden,
+      icon: slug(c.icon), iconImg: BLOB_IMG.test(iconImg) ? iconImg : "" });
   }
   const ids = new Set();
   const products = [];
@@ -116,12 +120,15 @@ function clean(input) {
     if (!id || ids.has(id)) continue;
     ids.add(id);
     const price = p.price === "" || p.price == null ? null : Math.max(0, Math.round(Number(p.price) || 0)) || null;
-    const img = str(p.img, 400);
+    const okImg = (u) => /^(https:\/\/[a-z0-9.-]+\.vercel-storage\.com\/|images\/)/.test(u);
+    const imgs = [...new Set((Array.isArray(p.imgs) ? p.imgs : []).map((u) => str(u, 400)).filter(okImg))].slice(0, 12);
+    const img0 = str(p.img, 400);
+    if (okImg(img0) && !imgs.includes(img0)) imgs.unshift(img0);
     products.push({
       id, cat: seen.has(slug(p.cat)) ? slug(p.cat) : (cats[0] ? cats[0].id : ""),
       brand: str(p.brand, 60), name: str(p.name, 200), short: str(p.short, 120),
       price, inStock: !!p.inStock,
-      img: /^(https:\/\/[a-z0-9.-]+\.vercel-storage\.com\/|images\/)/.test(img) ? img : "",
+      img: imgs[0] || "", imgs: imgs.slice(0, 12),
       tags: (Array.isArray(p.tags) ? p.tags : []).map((t) => str(t, 30)).filter(Boolean).slice(0, 4),
       kaspi: str(p.kaspi, 60), reviews: Math.max(0, parseInt(p.reviews, 10) || 0),
       specs: (Array.isArray(p.specs) ? p.specs : []).map((t) => str(t, 40)).filter(Boolean).slice(0, 6),
