@@ -3,6 +3,9 @@ const crypto = require("crypto");
 const { put, head, del } = require("@vercel/blob");
 
 const CATALOG = "catalog.json";
+// Откуда взять каталог при первом запуске в новом хранилище (перенос с прежнего аккаунта).
+// Можно переопределить переменной окружения SOURCE_CATALOG_URL или выключить, задав "none".
+const SOURCE_CATALOG = process.env.SOURCE_CATALOG_URL || "https://dtm8oylnf473mak7.public.blob.vercel-storage.com/catalog.json";
 
 function cors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -67,20 +70,46 @@ async function readCatalog() {
 }
 
 async function readRaw() {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return getSeed();
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return await readSource();
   try {
     let url = blobBase() + "/" + CATALOG;
     let r = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) {
       const h = await head(CATALOG).catch(() => null);
-      if (!h) return getSeed();
+      if (!h) return await readSource();
       r = await fetch(h.url + "?t=" + Date.now(), { cache: "no-store" });
-      if (!r.ok) return getSeed();
+      if (!r.ok) return await readSource();
     }
     return await r.json();
   } catch (e) {
     return getSeed();
   }
+}
+
+// Своего каталога ещё нет: берём прежний (публичный) и сразу сохраняем к себе. Фото пока остаются по старым адресам,
+// в админке их переносит кнопка «Перенести фото».
+async function readSource() {
+  if (!SOURCE_CATALOG || SOURCE_CATALOG === "none" || (blobBase() && SOURCE_CATALOG.startsWith(blobBase() + "/"))) return getSeed();
+  try {
+    const r = await fetch(SOURCE_CATALOG + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return getSeed();
+    const data = await r.json();
+    if (!data || !Array.isArray(data.products)) return getSeed();
+    if (blobBase()) await writeCatalog(data).catch(() => {});
+    return data;
+  } catch (e) {
+    return getSeed();
+  }
+}
+
+// Адреса фото, которые лежат не в нашем хранилище
+function foreignImages(data) {
+  const own = blobBase() + "/";
+  const set = new Set();
+  const add = (u) => { if (u && /^https:\/\/[a-z0-9.-]+\.vercel-storage\.com\//.test(u) && !u.startsWith(own)) set.add(u); };
+  for (const p of data.products || []) { add(p.img); for (const u of p.imgs || []) add(u); }
+  for (const c of data.cats || []) add(c.iconImg);
+  return [...set];
 }
 
 async function writeCatalog(data) {
@@ -149,4 +178,4 @@ async function body(req) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
 }
 
-module.exports = { cors, tokenFor, isAdmin, readCatalog, writeCatalog, clean, body, put, del };
+module.exports = { cors, tokenFor, isAdmin, readCatalog, writeCatalog, clean, body, put, del, foreignImages, blobBase };

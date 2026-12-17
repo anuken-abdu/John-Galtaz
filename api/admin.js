@@ -1,6 +1,6 @@
 // Админ-панель: вход, чтение и сохранение каталога, загрузка фото
 const crypto = require("crypto");
-const { cors, tokenFor, isAdmin, readCatalog, writeCatalog, clean, body, put, del } = require("./_lib");
+const { cors, tokenFor, isAdmin, readCatalog, writeCatalog, clean, body, put, del, foreignImages, blobBase } = require("./_lib");
 
 module.exports = async (req, res) => {
   cors(res);
@@ -41,6 +41,32 @@ module.exports = async (req, res) => {
         access: "public", addRandomSuffix: false, contentType: "image/" + m[1], cacheControlMaxAge: 31536000,
       });
       return res.json({ url: r.url });
+    }
+
+    // Перенос фото с прежнего хранилища в своё: порциями, админка вызывает повторно, пока не останется 0
+    if (b.action === "migrate") {
+      if (!blobBase()) return res.status(400).json({ error: "Не подключено хранилище Blob" });
+      const data = await readCatalog();
+      const list = foreignImages(data);
+      const map = {};
+      const t0 = Date.now();
+      for (const u of list) {
+        if (Date.now() - t0 > 40000) break;
+        try {
+          const r = await fetch(u);
+          if (!r.ok) { map[u] = null; continue; }
+          const buf = Buffer.from(await r.arrayBuffer());
+          const ct = r.headers.get("content-type") || "image/webp";
+          const name = "img/" + u.split("/").pop().replace(/[^A-Za-z0-9._-]/g, "");
+          const out = await put(name, buf, { access: "public", addRandomSuffix: false, allowOverwrite: true, contentType: ct, cacheControlMaxAge: 31536000 });
+          map[u] = out.url;
+        } catch (e) { /* пропускаем, попробуем в следующий раз */ }
+      }
+      const fix = (u) => (u && map[u] ? map[u] : u);
+      for (const p of data.products || []) { p.img = fix(p.img); if (Array.isArray(p.imgs)) p.imgs = p.imgs.map(fix); }
+      for (const c of data.cats || []) c.iconImg = fix(c.iconImg);
+      if (Object.keys(map).length) await writeCatalog(data);
+      return res.json({ moved: Object.values(map).filter(Boolean).length, left: foreignImages(data).length });
     }
 
     if (b.action === "delimg") {

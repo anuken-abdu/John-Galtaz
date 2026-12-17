@@ -171,6 +171,7 @@ label.f small{font-weight:400;color:var(--t3)}
   </div></header>
 
   <main class="wrap">
+    <div class="hint hidden" id="mig"></div>
     <section id="tab-products">
       <div class="bar">
         <input type="search" id="q" placeholder="Поиск по названию, бренду или коду">
@@ -241,7 +242,7 @@ label.f small{font-weight:400;color:var(--t3)}
 <script>
 (function(){
 "use strict";
-const API=location.hostname==="johngaltaz-xi.vercel.app"||location.hostname==="localhost"?"/api/admin":"https://johngaltaz-xi.vercel.app/api/admin";
+const API="/api/admin";
 const TAGS=["Предзаказ","В наличии","Новинка","Скоро"];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -291,6 +292,21 @@ async function start(){
   C.cats=C.cats||[];C.products=C.products||[];
   $("#login").classList.add("hidden");$("#app").classList.remove("hidden");
   setDirty(false);renderAll();
+  migrate();
+}
+
+/* перенос фото с прежнего хранилища (после передачи сайта на другой аккаунт) — идёт сам, порциями */
+async function migrate(){
+  const box=$("#mig");let total=0;
+  try{
+    for(let n=0;n<40;n++){
+      const r=await call("migrate");
+      total+=r.moved;
+      if(!r.left){if(total){box.textContent="Готово: все фото перенесены в ваше хранилище ("+total+").";box.classList.remove("hidden");if(!dirty){C=await call("get");renderAll()}}return}
+      box.textContent="Переношу фото в ваше хранилище, не закрывайте страницу… перенесено "+total+", осталось "+r.left;box.classList.remove("hidden");
+      if(!r.moved){box.textContent="Не удалось перенести фото: "+r.left+". Обновите страницу позже, перенос продолжится.";return}
+    }
+  }catch(e){box.textContent="Перенос фото прервался: "+e.message+". Обновите страницу, он продолжится.";box.classList.remove("hidden")}
 }
 
 /* ---------- вкладки ---------- */
